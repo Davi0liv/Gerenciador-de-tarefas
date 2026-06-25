@@ -45,14 +45,14 @@ def adicionar_tarefa(titulo, prioridade="media"):
     Depois de adicionar, exiba uma mensagem confirmando que a tarefa
     foi criada (pode usar print).
     """
-    # TODO (Aula 1): crie o dicionário da tarefa
-    # TODO (Aula 1): adicione o dicionário à lista `tarefas`
-    # TODO (Aula 1): exiba uma mensagem de confirmação
+   
     # TODO (Aula 3): depois de implementar salvar_tarefas(), chame-a aqui
     pass
 
 
 def listar_tarefas():
+    for index, tarefa in enumerate(tarefas, start=1):
+        print(f"{index} - {tarefa['titulo']}")
     """
     Exibe todas as tarefas cadastradas na lista `tarefas`.
 
