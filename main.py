@@ -77,6 +77,14 @@ def listar_tarefas():
 # =====================================================================
 
 def concluir_tarefa(indice):
+    if indice < 1 or indice > len(tarefas):
+        print("Numero de tarefa invalido.")
+        return
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if index == indice:
+                itens["concluida"] = True
+                print(f"Tarefa {itens['titulo']} concluida.") 
     """
     Marca como concluída a tarefa na posição `indice` (começando em 1).
 
@@ -98,12 +106,18 @@ def concluir_tarefa(indice):
 
 
 def remover_tarefa(indice):
+    if indice < 1 or indice > len(tarefas):
+        print("Numero de tarefa invalido.")
+    else:
+        for index in enumerate(tarefas, start=1):
+                tarefas.pop(indice - 1)
+                print(f"Tarefa removida.")
     """
     Remove da lista a tarefa na posição `indice` (começando em 1).
 
     Regras:
         - Mesma validação de índice de concluir_tarefa().
-        - Use o método tarefas.pop(indice - 1) para remover e guardar
+        - Use o método tarefas.pop(indice - 1) para remover e guardaar
           a tarefa removida ao mesmo tempo.
         - Exiba uma mensagem confirmando qual tarefa foi removida.
     """
